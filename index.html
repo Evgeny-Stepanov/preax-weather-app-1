@@ -91,7 +91,7 @@
 
         <div class="flex-row">
           <section class="overview">
-            <h2 class="visually-hidden">Общая информация</h2>
+            <h2 class="visually-hidden">Актуальная информация</h2>
             <h3 class="overview__location"></h3>
             <p class="overview__now">
               <time datetime="2026-01-06T11:29">
@@ -105,15 +105,98 @@
           </section>
 
           <section class="details">
-            <h2 class="visually-hidden">Подробная информация о погоде</h2>
+            <h2 class="visually-hidden">Детали погоды</h2>
             <ul class="details__cards"></ul>
           </section>
         </div>
 
-        <section class="slider"></section>
+        <section class="slider">
+          <h2 class="visually-hidden">Прогноз на 24 часа или на 5 дней</h2>
+          <header class="slider__header">
+            <h3 class="slider__title">Прогноз:</h3>
+            <ul
+              class="slider__tabs"
+              role="tablist"
+            >
+              <li>
+                <button
+                  type="button"
+                  class="slider__tab"
+                  id="tab-24h"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-24h"
+                  tabindex="0"
+                >
+                  на 24 часа
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  class="slider__tab"
+                  id="tab-5d"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-5d"
+                  tabindex="-1"
+                >
+                  на 5 дней
+                </button>
+              </li>
+            </ul>
+          </header>
+
+          <div class="slider__panels">
+            <button
+              type="button"
+              class="slider__button slider__button--prev"
+              aria-label="Пролистать назад"
+              disabled
+            >
+              <span class="slider__button-icon"></span>
+            </button>
+            <div class="slider__area">
+              <ul
+                id="panel-24h"
+                class="slider__panel slider__panel--visible slider__panel--hour"
+                role="tabpanel"
+                aria-labelledby="tab-24h"
+              ></ul>
+              <ul
+                id="panel-5d"
+                class="slider__panel slider__panel--hidden slider__panel--day"
+                role="tabpanel"
+                aria-labelledby="tab-5d"
+                aria-hidden="true"
+              ></ul>
+            </div>
+
+            <button
+              type="button"
+              class="slider__button slider__button--next"
+              aria-label="Пролистать вперед"
+            >
+              <span class="slider__button-icon"></span>
+            </button>
+          </div>
+        </section>
       </main>
 
-      <footer class="footer"></footer>
+      <footer class="footer">
+        <p class="footer__text">
+          Проект выполнен в рамках стажировки
+          <a
+            href="https://preax.ru"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__link"
+          >
+            PREAX
+          </a>
+        </p>
+      </footer>
     </div>
 
     <template id="card-template">
@@ -127,9 +210,6 @@
           />
         </div>
         <p class="card__metric">
-          <span class="card__value"></span>
-          <span aria-hidden="true"></span>
-          <span class="visually-hidden"></span>
           <time></time>
         </p>
         <div class="card__range">
@@ -139,6 +219,21 @@
           <span class="card__word card__word--left"></span>
           <span class="card__word card__word--right"></span>
         </p>
+      </li>
+    </template>
+
+    <template id="slider-template">
+      <li class="slider__item item">
+        <time class="item__datetime"></time>
+        <div class="item__icon">
+          <img
+            src=""
+            alt=""
+            width="32"
+            height="32"
+          />
+        </div>
+        <p class="item__temperature"></p>
       </li>
     </template>
   </body>

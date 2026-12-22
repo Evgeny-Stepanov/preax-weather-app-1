@@ -2,16 +2,8 @@ import { getWindIconRotation } from "./get-wind-icon-rotation.js";
 import { metric } from "./metric.js";
 
 export const card = (data) => {
-  const {
-    title,
-    iconPath,
-    value,
-    unit,
-    rangeValue,
-    text,
-    leftText,
-    rightText,
-  } = data;
+  const { title, iconPath, value, rangeValue, text, leftText, rightText } =
+    data;
 
   const limitedRangeValue = Math.min(100, Math.max(0, rangeValue));
 
@@ -29,7 +21,7 @@ export const card = (data) => {
   }
 
   const cardMetricElement = cardElement.querySelector(".card__metric");
-  metric(cardMetricElement, title, value, unit);
+  metric(cardMetricElement, title, value);
 
   const cardRangeElement = cardElement.querySelector(".card__range");
   if (title === "Влажность" || title === "Видимость" || title === "Давление") {

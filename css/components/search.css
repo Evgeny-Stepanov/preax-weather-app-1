@@ -5,14 +5,14 @@
 .search__input {
   width: 100%;
   padding: var(--size-xl) 56px var(--size-xl) var(--size-2xl);
-  color: var(--color-neutral-filled-900);
+  color: var(--color-neutral-filled-700);
   background-color: var(--color-neutral-tone-100);
   border-radius: var(--size-lg);
   transition-property: background-color;
   transition-duration: var(--transition-duration);
 
   &::placeholder {
-    color: var(--color-neutral-filled-600);
+    color: var(--color-neutral-filled-400);
   }
 
   &:hover,
@@ -37,7 +37,7 @@
 .search__button {
   position: absolute;
   inset: var(--size-xl) var(--size-2xl) auto auto;
-  color: var(--color-neutral-filled-700);
+  color: var(--color-neutral-filled-500);
   transition-property: visibility, opacity, color;
   transition-duration: var(--transition-duration);
 }
@@ -54,6 +54,6 @@
   opacity: 0;
 
   &:hover {
-    color: var(--color-neutral-filled-900);
+    color: var(--color-neutral-filled-700);
   }
 }

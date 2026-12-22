@@ -1,9 +1,6 @@
 import { pluralizeIntl } from "../../base/utils.js";
 
-export const metric = (cardMetricElement, title, value, unit) => {
-  const valueElement = cardMetricElement.querySelector(".card__value");
-  const unitElement = cardMetricElement.querySelector("[aria-hidden='true']");
-  const hiddenElement = cardMetricElement.querySelector(".visually-hidden");
+export const metric = (cardMetricElement, title, value) => {
   const timeElement = cardMetricElement.querySelector("time");
 
   switch (title) {
@@ -13,9 +10,12 @@ export const metric = (cardMetricElement, title, value, unit) => {
         few: "процента",
         many: "процентов",
       };
-      valueElement.textContent = value;
-      unitElement.textContent = unit;
-      hiddenElement.textContent = pluralizeIntl(value, forms);
+      cardMetricElement.textContent = value;
+      const valueNumber = value.match(/(\d+(?:\.\d+)?)\s/)[1];
+      cardMetricElement.setAttribute(
+        "aria-label",
+        `${valueNumber} ${pluralizeIntl(valueNumber, forms)}`,
+      );
       timeElement.remove();
       break;
     }
@@ -27,9 +27,12 @@ export const metric = (cardMetricElement, title, value, unit) => {
         many: "миллиметров",
       };
 
-      valueElement.textContent = value;
-      unitElement.remove();
-      hiddenElement.textContent = `${pluralizeIntl(value, forms)} ртутного столба`;
+      cardMetricElement.textContent = value;
+
+      cardMetricElement.setAttribute(
+        "aria-label",
+        `${value} ${pluralizeIntl(Math.abs(+value), forms)} ртутного столба`,
+      );
       timeElement.remove();
       break;
     }
@@ -41,18 +44,18 @@ export const metric = (cardMetricElement, title, value, unit) => {
         many: "километров",
       };
 
-      valueElement.textContent = value;
-      unitElement.textContent = unit;
-      hiddenElement.textContent = pluralizeIntl(value, forms);
+      cardMetricElement.textContent = value;
+      const valueNumber = value.match(/(\d+(?:\.\d+)?)\s/)[1];
+      cardMetricElement.setAttribute(
+        "aria-label",
+        `${valueNumber} ${pluralizeIntl(valueNumber, forms)}`,
+      );
       timeElement.remove();
       break;
     }
 
     case "Рассвет":
     case "Закат":
-      valueElement.remove();
-      unitElement.remove();
-      hiddenElement.remove();
       timeElement.textContent = value;
 
       const [hours, minutes] = value.split(":");
@@ -67,9 +70,13 @@ export const metric = (cardMetricElement, title, value, unit) => {
         many: "метров",
       };
 
-      valueElement.textContent = value;
-      unitElement.textContent = unit;
-      hiddenElement.textContent = `${pluralizeIntl(value, forms)} в секунду`;
+      cardMetricElement.textContent = value;
+      const valueNumber = value.match(/(\d+(?:\.\d+)?)\s/)[1];
+      cardMetricElement.setAttribute(
+        "aria-label",
+        `${valueNumber} ${pluralizeIntl(valueNumber, forms)} в секунду`,
+      );
+
       timeElement.remove();
       break;
     }

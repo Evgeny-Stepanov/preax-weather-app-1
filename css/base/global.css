@@ -3,7 +3,6 @@
   flex-direction: column;
   min-width: 1280px;
   min-height: 100vh;
-  padding-block: var(--size-4xl);
   font-family: "Raleway", sans-serif;
   font-size: 20px;
   line-height: 1.2;
@@ -11,4 +10,12 @@
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--color-neutral-filled-100);
   background: center / cover no-repeat url("../../public/main-bg.jpg") fixed;
+}
+
+.body,
+.header,
+.flex-row,
+.slider,
+.footer {
+  padding-block: var(--size-4xl);
 }

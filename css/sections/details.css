@@ -14,7 +14,7 @@
   align-items: center;
   min-height: 196px;
   padding: var(--size-2xl);
-  color: var(--color-neutral-filled-900);
+  color: var(--color-neutral-filled-700);
   background-color: var(--color-neutral-tone-100);
   border-radius: var(--size-lg);
 }
@@ -100,7 +100,7 @@
 .card__text {
   font-size: var(--size-xl);
   line-height: 1.33333;
-  color: var(--color-neutral-filled-800);
+  color: var(--color-neutral-filled-600);
 }
 
 .card__text--long {

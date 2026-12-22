@@ -24,5 +24,4 @@
 .flex-row {
   display: flex;
   gap: var(--size-2xl);
-  padding-block: var(--size-4xl);
 }

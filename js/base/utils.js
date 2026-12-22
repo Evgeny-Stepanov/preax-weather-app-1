@@ -1,4 +1,4 @@
-import { ruPlural } from "./constants.js";
+import { RU_PLURAL } from "./constants.js";
 
 export const debounce = (func, delay) => {
   let timeoutId;
@@ -14,6 +14,12 @@ export const debounce = (func, delay) => {
 export const toConsole = (value) => console.log(value);
 
 export const pluralizeIntl = (number, forms) => {
-  const category = ruPlural.select(number);
+  const category = RU_PLURAL.select(number);
   return forms[category] || forms.many || forms.other || forms.one;
+};
+
+export const getDayOrNight = (timeString) => {
+  const hours = Number(timeString.split(":")[0]);
+
+  return hours < 6 ? "night" : "day";
 };
