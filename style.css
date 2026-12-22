@@ -1,10 +1,14 @@
-@import "css/base/reset.css";
+@import "css/base/normalize.css";
+@import "css/base/fonts.css";
 @import "css/base/variables.css";
 @import "css/base/global.css";
 @import "css/base/utils.css";
 
+@import "css/components/spinner.css";
+@import "css/components/error.css";
+
 @import "css/sections/header.css";
-@import "css/sections/overview.css";
-@import "css/sections/details.css";
+@import "css/sections/current.css";
+@import "css/sections/metrics.css";
 @import "css/sections/slider.css";
 @import "css/sections/footer.css";

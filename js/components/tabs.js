@@ -1,38 +1,52 @@
-export const tabs = (tabButtonsParentElement, tabPanelsParentElement) => {
-  const tabPanelsElement = [
-    ...tabPanelsParentElement.querySelectorAll("[role = 'tabpanel']"),
-  ];
+export const initTabs = (tabsElement, panelsElement) => {
+  const selectors = {
+    tab: "[role = 'tab']",
+    activeTab: "[role = 'tab'][aria-selected = 'true']",
+    panel: "[role = 'tabpanel']",
+    panelList: "ul",
+  };
 
-  tabButtonsParentElement.addEventListener("click", (event) => {
-    const buttonElement = event.target.matches("[role = 'tab']");
+  const cssClasses = {
+    visiblePanel: "slider__panel--visible",
+    hiddenPanel: "slider__panel--hidden",
+  };
 
-    if (buttonElement) {
-      const currentButton = event.target;
-      const activeButton = tabButtonsParentElement.querySelector(
-        "[aria-selected = 'true']",
-      );
+  const panelItems = [...panelsElement.querySelectorAll(selectors.panel)];
 
-      const currentButtonAriaControls =
-        currentButton.getAttribute("aria-controls");
+  tabsElement.addEventListener("click", (event) => {
+    const clickedTabElement = event.target.closest(selectors.tab);
+    const activeTabElement = event.currentTarget.querySelector(
+      selectors.activeTab,
+    );
 
-      const currentPanel = tabPanelsElement.find(
-        (panel) => panel.getAttribute("id") === currentButtonAriaControls,
-      );
-      const activePanel = tabPanelsElement.find((panel) =>
-        panel.classList.contains("slider__panel--visible"),
-      );
-
-      activeButton.setAttribute("aria-selected", "false");
-      activeButton.setAttribute("tabindex", "-1");
-      currentButton.setAttribute("aria-selected", "true");
-      currentButton.setAttribute("tabindex", "0");
-
-      activePanel.classList.remove("slider__panel--visible");
-      activePanel.classList.add("slider__panel--hidden");
-      activePanel.setAttribute("aria-hidden", "true");
-      currentPanel.classList.remove("slider__panel--hidden");
-      currentPanel.classList.add("slider__panel--visible");
-      currentPanel.setAttribute("aria-hidden", "false");
+    if (!clickedTabElement || clickedTabElement === activeTabElement) {
+      return;
     }
+
+    const clickedPanelElement = panelItems.find(
+      (panel) => panel.id === clickedTabElement.getAttribute("aria-controls"),
+    );
+    const activePanelElement = panelItems.find((panel) =>
+      panel
+        .querySelector(selectors.panelList)
+        .classList.contains(cssClasses.visiblePanel),
+    );
+
+    const clickedPanelListElement = clickedPanelElement.querySelector(
+      selectors.panelList,
+    );
+    const activePanelListElement = activePanelElement.querySelector(
+      selectors.panelList,
+    );
+
+    activeTabElement.setAttribute("aria-selected", "false");
+    activeTabElement.setAttribute("tabindex", "-1");
+    activePanelListElement.classList.remove(cssClasses.visiblePanel);
+    activePanelListElement.classList.add(cssClasses.hiddenPanel);
+
+    clickedTabElement.setAttribute("aria-selected", "true");
+    clickedTabElement.setAttribute("tabindex", "0");
+    clickedPanelListElement.classList.remove(cssClasses.hiddenPanel);
+    clickedPanelListElement.classList.add(cssClasses.visiblePanel);
   });
 };

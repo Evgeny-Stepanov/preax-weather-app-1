@@ -5,14 +5,20 @@
 .search__input {
   width: 100%;
   padding: var(--size-xl) 56px var(--size-xl) var(--size-2xl);
-  color: var(--color-neutral-filled-700);
+  color: var(--color-neutral-filled-900);
   background-color: var(--color-neutral-tone-100);
+  border: none;
   border-radius: var(--size-lg);
-  transition-property: background-color;
-  transition-duration: var(--transition-duration);
+  transition: background-color var(--transition-duration);
+  outline: none;
+
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 
   &::placeholder {
-    color: var(--color-neutral-filled-400);
+    color: var(--color-neutral-filled-600);
   }
 
   &:hover,
@@ -23,12 +29,13 @@
   &:focus-visible,
   &:not(:placeholder-shown) {
     ~ .search__loupe {
-      visibility: hidden;
       opacity: 0;
+      visibility: hidden;
     }
+
     ~ .search__button {
-      visibility: visible;
       opacity: 1;
+      visibility: visible;
     }
   }
 }
@@ -37,23 +44,39 @@
 .search__button {
   position: absolute;
   inset: var(--size-xl) var(--size-2xl) auto auto;
-  color: var(--color-neutral-filled-500);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--size-3xl);
+  height: var(--size-3xl);
+  color: var(--color-neutral-filled-700);
   transition-property: visibility, opacity, color;
   transition-duration: var(--transition-duration);
 }
 
 .search__loupe {
-  display: inline-block;
-  padding: var(--size-xs);
   fill: transparent;
+  pointer-events: none;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .search__button {
-  padding: var(--size-sm);
-  visibility: hidden;
+  padding: 0;
+  background-color: transparent;
+  border: none;
   opacity: 0;
+  visibility: hidden;
+
+  svg {
+    width: var(--size-2xl);
+    height: var(--size-2xl);
+  }
 
   &:hover {
-    color: var(--color-neutral-filled-700);
+    color: var(--color-neutral-filled-900);
   }
 }

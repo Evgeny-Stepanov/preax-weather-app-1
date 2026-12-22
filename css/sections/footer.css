@@ -5,5 +5,11 @@
 }
 
 .footer__link {
+  color: inherit;
+  transition: color var(--transition-duration);
   text-underline-offset: var(--size-xs);
+
+  &:hover {
+    color: var(--color-neutral-filled-900);
+  }
 }

@@ -1,0 +1,25 @@
+.spinner {
+  display: none;
+  padding-block: 10px;
+  text-align: center;
+}
+
+.spinner__circle {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--color-neutral-filled-100);
+  border-top: 3px solid var(--color-neutral-filled-900);
+  border-radius: 50%;
+  vertical-align: top;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

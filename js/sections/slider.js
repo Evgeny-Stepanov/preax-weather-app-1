@@ -1,22 +1,31 @@
-import { tabs } from "../components/tabs.js";
-import { dayData } from "../base/day-data.js";
-import { fiveDaysData } from "../base/five-days-data.js";
-import { sliderItem } from "../components/slider-item.js";
+import { createSliderCardElement } from "../components/slider-card.js";
+import { initTabs } from "../components/tabs.js";
 
-export const slider = () => {
-  const tabButtonsParentElement = document.querySelector(".slider__tabs");
-  const tabPanelsParentElement = document.querySelector(".slider__panels");
-  const tabHourPanelElement =
-    tabPanelsParentElement.querySelector("#panel-24h");
-  const tabDaysPanelElement = tabPanelsParentElement.querySelector("#panel-5d");
+export const initSlider = (hourlyData, fiveDayData) => {
+  const selectors = {
+    tabs: ".slider__tabs",
+    panels: ".slider__panels",
+    hourlyPanelList: "#panel-24h ul",
+    fiveDayPanelList: "#panel-5d ul",
+  };
 
-  tabs(tabButtonsParentElement, tabPanelsParentElement);
+  const tabsElement = document.querySelector(selectors.tabs);
+  const panelsElement = document.querySelector(selectors.panels);
 
-  dayData.forEach((data) => {
-    tabHourPanelElement.append(sliderItem(data));
+  const hourlyPanelListElement = panelsElement.querySelector(
+    selectors.hourlyPanelList,
+  );
+  const fiveDayPanelListElement = panelsElement.querySelector(
+    selectors.fiveDayPanelList,
+  );
+
+  initTabs(tabsElement, panelsElement);
+
+  hourlyData.forEach((data) => {
+    hourlyPanelListElement.append(createSliderCardElement(data, "hourly"));
   });
 
-  fiveDaysData.forEach((data) => {
-    tabDaysPanelElement.append(sliderItem(data));
+  fiveDayData.forEach((data) => {
+    fiveDayPanelListElement.append(createSliderCardElement(data, "fiveDay"));
   });
 };

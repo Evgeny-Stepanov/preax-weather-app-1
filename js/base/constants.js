@@ -1,12 +1,5 @@
-export const DEBOUNCE_DELAY = 300;
+export const SEARCH_DEBOUNCE_MS = 300;
+export const MOCK_REQUEST_DELAY_MS = 800;
 
-export const METRIC_ICON_FOLDER = "../../public/icons/cards";
+export const METRIC_ICON_FOLDER = "../../public/icons/metrics";
 export const WEATHER_ICON_FOLDER = "../../public/icons/weather";
-
-export const RU_PLURAL = new Intl.PluralRules("ru-RU");
-
-export const DEGREE_FORMS = {
-  one: "градус",
-  few: "градуса",
-  many: "градусов",
-};

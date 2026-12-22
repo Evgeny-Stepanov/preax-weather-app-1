@@ -1,41 +1,43 @@
-.overview {
+.current {
   display: flex;
   flex-direction: column;
-  align-items: center;
   flex-basis: calc((534 / 1056) * 100%);
+  align-items: center;
   padding: var(--size-lg);
   text-align: center;
+
+  time {
+    margin-top: var(--size-lg);
+  }
 }
 
-.overview__location {
+.current__location {
   font-size: var(--size-3xl);
   line-height: 1.33333;
   font-weight: 700;
 }
 
-.overview__now,
-.overview__time,
-.overview__feeling {
+.current__time,
+.current__feeling {
   margin-top: var(--size-lg);
 }
 
-.overview__date,
-.overview__time {
+.current__time {
   display: block;
 }
 
-.overview__temperature,
-.overview__condition {
+.current__temperature,
+.current__condition {
   margin-top: 64px;
 }
 
-.overview__temperature {
+.current__temperature {
   font-size: 112px;
   line-height: 1;
   font-weight: 700;
 }
 
-.overview__condition {
+.current__condition {
   --icon-url: url("");
 
   position: relative;

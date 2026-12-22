@@ -1,5 +1,3 @@
-import { RU_PLURAL } from "./constants.js";
-
 export const debounce = (func, delay) => {
   let timeoutId;
 
@@ -13,13 +11,22 @@ export const debounce = (func, delay) => {
 
 export const toConsole = (value) => console.log(value);
 
-export const pluralizeIntl = (number, forms) => {
-  const category = RU_PLURAL.select(number);
-  return forms[category] || forms.many || forms.other || forms.one;
+export const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export const assertNonEmptyCollection = (value, label) => {
+  if (Array.isArray(value)) {
+    if (value.length === 0) throw new Error(`${label}: empty array`);
+    return;
+  }
+
+  if (value && typeof value === "object") {
+    if (Object.keys(value).length === 0)
+      throw new Error(`${label}: empty object`);
+    return;
+  }
+
+  throw new Error(`${label}: expected non-empty array or object`);
 };
 
-export const getDayOrNight = (timeString) => {
-  const hours = Number(timeString.split(":")[0]);
-
-  return hours < 6 ? "night" : "day";
-};
+export const capitalizeFirstLetter = (string) =>
+  string.charAt(0).toUpperCase() + string.slice(1);

@@ -8,17 +8,30 @@
     />
     <title>WeatherApp</title>
     <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./public/favicon/apple-touch-icon.png"
     />
     <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./public/favicon/favicon-32x32.png"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap"
-      rel="stylesheet"
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./public/favicon/favicon-16x16.png"
+    />
+    <link
+      rel="icon"
+      href="./public/favicon/favicon.ico"
+      sizes="any"
+    />
+    <link
+      rel="manifest"
+      href="./public/favicon/site.webmanifest"
     />
     <link
       rel="stylesheet"
@@ -31,17 +44,23 @@
   </head>
 
   <body class="body">
+    <h1 class="visually-hidden">Приложение погоды Weather App</h1>
     <div class="container">
       <header class="header">
-        <div class="logo">
+        <a
+          href="#"
+          class="logo"
+          aria-label="Заглушка"
+        >
           <svg
             width="192"
             height="31"
-            aria-label="Логотип Weather App"
+            class="logo__icon"
+            aria-hidden="true"
           >
             <use href="public/sprite.svg#logo"></use>
           </svg>
-        </div>
+        </a>
 
         <search class="search header__search">
           <form action="#">
@@ -54,12 +73,13 @@
             <input
               type="search"
               id="search"
+              name="city"
               class="search__input"
               placeholder="Поиск по городу"
               autocomplete="off"
             />
 
-            <div class="search__loupe">
+            <span class="search__loupe">
               <svg
                 width="20"
                 height="20"
@@ -67,7 +87,7 @@
               >
                 <use href="public/sprite.svg#loupe"></use>
               </svg>
-            </div>
+            </span>
 
             <button
               type="reset"
@@ -86,32 +106,57 @@
         </search>
       </header>
 
-      <main>
-        <h1 class="visually-hidden">Приложение погоды Weather App</h1>
+      <div class="spinner">
+        <span class="spinner__circle"></span>
+      </div>
+      <div
+        class="error"
+        role="alert"
+      >
+        <span class="error__icon">
+          <svg
+            width="16"
+            height="16"
+            aria-hidden="true"
+          >
+            <use href="public/sprite.svg#error-cross"></use>
+          </svg>
+        </span>
 
+        <span>Ошибка загрузки данных</span>
+      </div>
+
+      <main class="main hidden">
         <div class="flex-row">
-          <section class="overview">
-            <h2 class="visually-hidden">Актуальная информация</h2>
-            <h3 class="overview__location"></h3>
-            <p class="overview__now">
-              <time datetime="2026-01-06T11:29">
-                <span class="overview__date"></span>
-                <span class="overview__time"></span>
-              </time>
+          <section class="current">
+            <h2 class="visually-hidden">Текущая погода</h2>
+            <h3 class="current__location"></h3>
+            <time>
+              <span aria-hidden="true"></span>
+              <span class="visually-hidden"></span>
+              <span class="current__time"></span>
+            </time>
+            <p class="current__temperature">
+              <span aria-hidden="true"></span>
+              <span class="visually-hidden"></span>
             </p>
-            <p class="overview__temperature"></p>
-            <p class="overview__condition"></p>
-            <p class="overview__feeling"></p>
+            <p class="current__condition"></p>
+            <p class="current__feeling">
+              <span aria-hidden="true"></span>
+              <span class="visually-hidden"></span>
+            </p>
           </section>
 
-          <section class="details">
+          <section class="metrics">
             <h2 class="visually-hidden">Детали погоды</h2>
-            <ul class="details__cards"></ul>
+            <ul class="metrics__list"></ul>
           </section>
         </div>
 
         <section class="slider">
-          <h2 class="visually-hidden">Прогноз на 24 часа или на 5 дней</h2>
+          <h2 class="visually-hidden">
+            Прогноз погоды на 24 часа или на 5 дней
+          </h2>
           <header class="slider__header">
             <h3 class="slider__title">Прогноз:</h3>
             <ul
@@ -148,29 +193,41 @@
             </ul>
           </header>
 
-          <div class="slider__panels">
+          <div class="slider__body">
             <button
               type="button"
               class="slider__button slider__button--prev"
               aria-label="Пролистать назад"
               disabled
             >
-              <span class="slider__button-icon"></span>
+              <svg
+                width="11"
+                height="20"
+              >
+                <use href="public/sprite.svg#slider-arrow"></use>
+              </svg>
             </button>
-            <div class="slider__area">
-              <ul
+            <div class="slider__panels">
+              <div
                 id="panel-24h"
-                class="slider__panel slider__panel--visible slider__panel--hour"
                 role="tabpanel"
                 aria-labelledby="tab-24h"
-              ></ul>
-              <ul
+              >
+                <ul
+                  class="slider__panel slider__panel--visible slider__panel--hour"
+                ></ul>
+              </div>
+
+              <div
                 id="panel-5d"
-                class="slider__panel slider__panel--hidden slider__panel--day"
                 role="tabpanel"
                 aria-labelledby="tab-5d"
                 aria-hidden="true"
-              ></ul>
+              >
+                <ul
+                  class="slider__panel slider__panel--hidden slider__panel--day"
+                ></ul>
+              </div>
             </div>
 
             <button
@@ -178,7 +235,12 @@
               class="slider__button slider__button--next"
               aria-label="Пролистать вперед"
             >
-              <span class="slider__button-icon"></span>
+              <svg
+                width="11"
+                height="20"
+              >
+                <use href="public/sprite.svg#slider-arrow"></use>
+              </svg>
             </button>
           </div>
         </section>
@@ -186,7 +248,7 @@
 
       <footer class="footer">
         <p class="footer__text">
-          Проект выполнен в рамках стажировки
+          <span>Проект выполнен в рамках стажировки</span>
           <a
             href="https://preax.ru"
             target="_blank"
@@ -198,43 +260,5 @@
         </p>
       </footer>
     </div>
-
-    <template id="card-template">
-      <li class="details__card card">
-        <h3 class="card__title"></h3>
-        <div class="card__icon">
-          <img
-            alt=""
-            width="32"
-            height="32"
-          />
-        </div>
-        <p class="card__metric">
-          <time></time>
-        </p>
-        <div class="card__range">
-          <span class="card__range-circle"></span>
-        </div>
-        <p class="card__text">
-          <span class="card__word card__word--left"></span>
-          <span class="card__word card__word--right"></span>
-        </p>
-      </li>
-    </template>
-
-    <template id="slider-template">
-      <li class="slider__item item">
-        <time class="item__datetime"></time>
-        <div class="item__icon">
-          <img
-            src=""
-            alt=""
-            width="32"
-            height="32"
-          />
-        </div>
-        <p class="item__temperature"></p>
-      </li>
-    </template>
   </body>
 </html>

@@ -1,0 +1,112 @@
+.metrics {
+  flex-basis: calc((506 / 1056) * 100%);
+}
+
+.metrics__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--size-2xl);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 196px;
+  padding: var(--size-2xl);
+  color: var(--color-neutral-filled-900);
+  background-color: var(--color-neutral-tone-100);
+  border-radius: var(--size-lg);
+}
+
+.metric--wind .metric__icon img {
+  rotate: calc((var(--rotate, 45) - 45) * 1deg);
+}
+
+.metric__title {
+  font-size: var(--size-2xl);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.metric__icon {
+  width: var(--size-4xl);
+  height: var(--size-4xl);
+}
+
+.metric__icon,
+.metric__value,
+.metric__range,
+.metric__description {
+  margin-top: var(--size-2xl);
+}
+
+.metric__value {
+  font-size: var(--size-4xl);
+  line-height: 1;
+}
+
+.metric__range ~ .metric__description {
+  margin-top: var(--size-lg);
+}
+
+.metric__range {
+  --progress-clamped: clamp(0, var(--progress, 0), 100);
+  --progress-position: round(
+    calc(var(--progress-clamped) * (100% - var(--size-lg)) / 100),
+    1px
+  );
+
+  --range-mask: radial-gradient(
+    circle at calc(var(--progress-position) + var(--size-sm)) center,
+    transparent var(--size-md),
+    black var(--size-md)
+  );
+
+  position: relative;
+  width: 126px;
+  height: var(--size-lg);
+  border-radius: var(--size-lg);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-neutral-tone-200);
+    border-radius: inherit;
+    mask-image: var(--range-mask);
+    -webkit-mask-image: var(--range-mask);
+  }
+}
+
+.metric__range--dark::before {
+  background: radial-gradient(
+    50% 9453.13% at 50% 50%,
+    rgba(84, 84, 84, 0.4) 0%,
+    rgba(138, 138, 138, 0.4) 45%,
+    var(--color-neutral-filled-200) 100%,
+    var(--color-neutral-tone-200) 100%
+  );
+}
+
+.metric__range-circle {
+  position: absolute;
+  top: 50%;
+  left: var(--progress-position);
+  width: var(--size-lg);
+  height: var(--size-lg);
+  border-radius: 50%;
+  background: var(--color-neutral-filled-100);
+  transform: translateY(-50%);
+}
+
+.metric__description {
+  font-size: var(--size-xl);
+  line-height: 1.33333;
+}
+
+.metric__description--spread {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
